@@ -1,0 +1,22 @@
+<root BTCPP_format="4">
+    <BehaviorTree ID="MainTree">
+        <Fallback name="root_fallback">
+            
+            <Sequence>
+                <isBallInJawOrBody/>
+                <waitingMCTS/>
+            </Sequence>
+
+            <inStoreArea/>
+
+            <Sequence>
+                <Fallback>
+                    <isBallInCamA/>
+                    <isBallInKinect/>
+                </Fallback>
+                <navToTarget/>
+            </Sequence>
+            
+        </Fallback>
+    </BehaviorTree>
+</root>

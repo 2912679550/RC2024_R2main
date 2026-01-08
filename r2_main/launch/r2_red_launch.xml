@@ -1,0 +1,13 @@
+<launch>
+    <!-- 红球为1，蓝球为-1，空或紫球为0 -->
+    <node pkg="r2_main" exec="mini_cam" name="miniCam" output="screen">
+        <param name="camPort"  value="/dev/video2" />
+    </node>
+    <node pkg="r2_main" exec="main" name="r2main" output="screen">
+        <param name="ballType" type="int" value="1"/>
+    </node>
+    <node pkg="r2_main" exec="motors" name="a1Ctrl">
+        <param name="a1Port"  value="/dev/usb_485" />
+    </node>
+
+</launch>

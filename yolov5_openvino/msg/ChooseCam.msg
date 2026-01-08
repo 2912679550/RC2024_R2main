@@ -1,0 +1,2 @@
+bool near_cam_open
+bool far_cam_open

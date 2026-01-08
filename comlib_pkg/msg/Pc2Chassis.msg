@@ -1,0 +1,3 @@
+float32 target_pos_x
+float32 target_pos_y
+float32 target_pose

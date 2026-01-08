@@ -1,0 +1,41 @@
+<launch>
+    <!-- 红球为1，蓝球为-1，空或紫球为0 -->
+    <node pkg="r2_main" exec="mini_cam" name="miniCam1" output="screen">
+        <param name="camPort"  value="/dev/video0" />
+    </node>
+
+    <node pkg="r2_main" exec="visualUI" name="visualUI1" output="screen">
+        
+    </node>
+    
+    <node pkg="r2_main" exec="motors" name="a1Ctrl1">
+        <param name="a1Port"  value="/dev/usb_485" />
+    </node>
+
+    <node pkg="comlib_pkg"  exec="comControl" name="comlib1" output="screen">
+        <param name="upper_port"   value="/dev/usb_upper" />
+        <param name="chassis_port"   value="/dev/usb_chassis" />
+    </node>
+
+    <node pkg="r2_main" exec="mctsRos.py" name="decision_node" output="screen">
+        <param name="use_mcts_arg" value="True" />
+        <param name="own_type_arg" value="-1" />
+    </node>
+
+    <!-- kinect 启动 -->
+    <!-- 注意，为了关闭输出删去了： output="screen" -->
+    <!-- <node pkg="yolov5_openvino" exec="image_get_prepro" name="imagegetprepro" > -->
+    <!-- </node> -->
+    <!-- <node pkg="yolov5_openvino" exec="ProcessImage" name="ProcessImage" > -->
+    <!-- </node> -->
+    <!-- <node pkg="yolov5_openvino" exec="main" name="main">   -->
+    <!-- </node> -->
+
+    <!-- USB A 启动 -->
+    <node pkg="yolov5_openvino" exec="usb_track" name="camAWork">
+    <!-- <node pkg="yolov5_openvino" exec="usb_track" name="camAWork" output = "screen"> -->
+    </node>
+
+
+
+</launch> 

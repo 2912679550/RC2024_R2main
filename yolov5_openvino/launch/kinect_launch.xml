@@ -1,0 +1,12 @@
+<launch>
+    
+    <node pkg="yolov5_openvino" exec="image_get_prepro" name="imagegetprepro" output="screen">
+    </node>
+    <node pkg="yolov5_openvino" exec="ProcessImage" name="ProcessImage" output="screen">
+    <!-- <node pkg="yolov5_openvino" exec="ProcessImageV7tiny" name="ProcessImage" output="screen"> -->
+    </node>
+    <node pkg="yolov5_openvino" exec="main" name="main" output="screen">  
+    </node>
+    <node pkg="yolov5_openvino" exec="main_d435i" name="main_d435i" output="screen">  
+    </node>
+</launch>

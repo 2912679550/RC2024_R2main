@@ -1,0 +1,1 @@
+ros2 run r2_main btc_main --ros-args -p ballType:=1 | tee r2_blue_output.txt

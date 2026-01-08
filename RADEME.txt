@@ -1,0 +1,20 @@
+# 调试常用指令
+
+发布虚拟底盘位置：
+ros2 topic pub /chassis_stm2pc comlib_pkg/msg/Chassis2Pc "{pos_x: 1000.0, pos_y: 9000.0, pose: 0.0, nav_finish: true}"
+
+// 三区中间调试位置导航到位(只发送一次)
+ros2 topic pub /chassis_stm2pc comlib_pkg/msg/Chassis2Pc "{pos_x: 2450.0, pos_y: 10000.0, pose: -1.57, nav_finish: true}" --once
+
+发布虚拟控制指令：
+
+ros2 topic pub /chassis_pc2stm  comlib_pkg/msg/Pc2Chassis "{target_pos_x: 0.0, target_pos_y: 0.0, target_pose: 2.0}" -r 300
+
+发布虚拟谷仓状态：
+ros2 topic pub granarystate  yolov5_openvino/msg/Granarystate "{granary:[0,0,0 ,0,0,0, 0,0,0 ,0,0,0 ,0,0,0]}" -r 10
+
+发布虚拟夹爪夹到球指令：
+ros2 topic pub upper_stm2pc comlib_pkg/msg/UpperStm2Pc "{is_ball_in_jaw: true}" -r 20
+
+发布看谷仓命令
+ros2 topic pub D435iStart yolov5_openvino/msg/D435iStart "{able: true}" -r 20

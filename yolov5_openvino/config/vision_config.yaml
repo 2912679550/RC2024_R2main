@@ -1,0 +1,8 @@
+method: 1    #1: SAC-RANSSAC, 2: con-least, 3: least
+Iou_threshold: 0.01
+# Iou_threshold: 0.08
+ransac_tre: 0.8
+point_tre: 400
+MaxIterations: 500
+meanK: 50
+stride: 1

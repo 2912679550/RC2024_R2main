@@ -1,0 +1,7 @@
+<launch>
+    <!-- 红球为1，蓝球为-1，空或紫球为0 -->
+    <node pkg="r2_main" exec="chassis_ctrl" name="chassis" output="screen">
+        <param name="ballType" type="int" value="1"/>
+    </node>
+
+</launch>

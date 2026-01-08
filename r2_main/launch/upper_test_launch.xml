@@ -1,0 +1,12 @@
+<launch>
+
+    
+    <node pkg="r2_main" exec="motors" name="a1Ctrl" output="screen">
+        <!-- <param name="a1Port"  value="/dev/usb_485" /> -->
+        <param name="a1Port"  value="/dev/usb_485" />
+    </node>
+    <!-- <node pkg="r2_main" exec="upper_main" name="r2_mupper_main" output="screen"> -->
+        <!-- <param name="emulate_tty" value="true" /> -->
+    <!-- </node> -->
+
+</launch>

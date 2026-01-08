@@ -1,0 +1,6 @@
+<launch>
+    <node pkg="r2_main" exec="mctsRos.py" name="decision_node" output="screen">
+      <param name="use_mcts_arg" value="True" />
+      <param name="own_type_arg" value="-1" />
+    </node>
+  </launch>

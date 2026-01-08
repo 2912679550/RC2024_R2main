@@ -1,0 +1,7 @@
+<launch>
+    <node pkg="comlib_pkg"  exec="comControl" name="comlib" output="screen">
+        <param name="upper_port"   value="/dev/usb_upper" />
+        <param name="chassis_port"   value="/dev/usb_chassis" />
+    </node>
+
+    </launch>

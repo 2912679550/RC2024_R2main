@@ -1,0 +1,5 @@
+<launch>
+    <node pkg="r2_main" exec="mini_cam" name="miniCam" output="screen">
+        <param name="camPort"  value="/dev/video0" />
+    </node>
+</launch>
